@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build a Business, Not Just a Following — Self Made Trainer Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600&family=Barlow:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#080808;--card:#111111;--border:#1E1E1E;--border-mid:#2A2A2A;
+  --copper:#BB725A;--copper-light:#D4937D;--copper-dark:#8A4F3B;
+  --white:#F5F3F0;--muted:#777777;
+  --b1:#cfccc6;--b2:#bdbab4;--b3:#c5c2bc;
+  --nav-h:60px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Barlow',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden;position:relative;-webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4,.bebas{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:0.02em;line-height:0.98;}
+.serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:var(--copper-light);}
+a{color:inherit;text-decoration:none;}
+p strong{color:var(--white);font-weight:500;}
+
+.grain{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:0.04;mix-blend-mode:overlay;}
+
+/* progress bar */
+.progress-track{position:fixed;left:0;top:0;height:3px;width:100%;background:rgba(255,255,255,0.05);z-index:1000;}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--copper-dark),var(--copper));transition:width .1s linear;}
+
+/* ---------- STICKY NAV ---------- */
+.topnav{position:fixed;top:3px;left:0;right:0;height:var(--nav-h);z-index:900;
+  background:rgba(8,8,8,0.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,40px);
+  transition:transform .4s ease;}
+.topnav .lockup{display:flex;align-items:center;gap:11px;}
+.lockup-mark{display:flex;gap:3px;align-items:flex-end;height:22px;}
+.lockup-mark span{display:block;width:3px;background:var(--copper);border-radius:1px;animation:grind 2.2s ease-in-out infinite;}
+.lockup-mark span:nth-child(1){height:40%;animation-delay:0s;}
+.lockup-mark span:nth-child(2){height:75%;animation-delay:.2s;}
+.lockup-mark span:nth-child(3){height:55%;animation-delay:.4s;}
+.lockup-mark span:nth-child(4){height:100%;animation-delay:.6s;}
+@keyframes grind{0%,100%{transform:scaleY(1);opacity:0.85;}50%{transform:scaleY(0.45);opacity:1;}}
+.lockup-name{font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.22em;font-size:0.74rem;color:var(--white);line-height:1.1;}
+.lockup-name small{display:block;color:var(--muted);letter-spacing:0.2em;font-weight:400;font-size:0.56rem;}
+.nav-links{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;}
+.nav-links::-webkit-scrollbar{display:none;}
+.nav-links a{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.14em;font-size:0.7rem;color:var(--muted);padding:7px 11px;white-space:nowrap;border-bottom:1px solid transparent;transition:color .3s,border-color .3s;}
+.nav-links a:hover{color:var(--b1);}
+.nav-links a.active{color:var(--copper);border-bottom-color:var(--copper);}
+.nav-toggle{display:none;background:none;border:1px solid var(--border-mid);color:var(--white);width:40px;height:38px;cursor:pointer;align-items:center;justify-content:center;}
+.nav-toggle svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;}
+
+/* ---------- LAYOUT ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,64px);}
+section.block{padding:clamp(54px,8vw,104px) 0;position:relative;scroll-margin-top:calc(var(--nav-h) + 12px);}
+
+.eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.42em;font-size:clamp(0.62rem,1.2vw,0.74rem);color:var(--copper);margin-bottom:clamp(16px,2.6vw,26px);display:flex;align-items:center;gap:14px;}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--copper);flex:none;}
+.sec-num{font-family:'Barlow Condensed',sans-serif;font-weight:300;letter-spacing:0.4em;color:var(--copper-dark);font-size:0.72rem;}
+h2.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5.6vw,4.2rem);color:var(--white);text-transform:uppercase;line-height:0.95;margin-bottom:clamp(18px,2.6vw,30px);}
+h2.section-title .cop{color:var(--copper);}
+.lead{font-family:'Barlow',sans-serif;font-weight:300;font-size:clamp(1rem,1.8vw,1.2rem);color:var(--b1);max-width:66ch;}
+
+.divider-block{padding:0;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--copper-dark) 18%,var(--copper) 50%,var(--copper-dark) 82%,transparent);opacity:0.5;width:100%;}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+
+/* statement */
+.statement{border-left:2px solid var(--copper);padding:clamp(20px,3vw,34px) clamp(20px,3.4vw,44px);background:linear-gradient(100deg,rgba(187,114,90,0.07),transparent 60%);margin-top:clamp(24px,3vw,36px);}
+.statement p{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(1.3rem,2.9vw,2.1rem);line-height:1.3;color:var(--white);}
+.statement .accent{color:var(--copper-light);}
+
+.panel{border:1px solid var(--copper-dark);background:linear-gradient(120deg,rgba(187,114,90,0.10),transparent 60%);padding:clamp(22px,3.4vw,42px);}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--border);padding:clamp(20px,2.6vw,32px);transition:border-color .45s ease,transform .45s ease;position:relative;}
+.card:hover{border-color:var(--border-mid);transform:translateY(-3px);}
+.accent-card{overflow:hidden;}
+.accent-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--copper),var(--copper-dark));}
+.card h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.2rem,2.2vw,1.6rem);color:var(--white);margin-bottom:10px;text-transform:uppercase;letter-spacing:.02em;}
+.card .micro{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.24em;font-size:0.62rem;color:var(--copper);margin-bottom:12px;}
+.card p{color:var(--b3);font-size:0.96rem;}
+
+.grid{display:grid;gap:clamp(12px,1.7vw,20px);}
+.g2{grid-template-columns:repeat(2,1fr);}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g4{grid-template-columns:repeat(4,1fr);}
+.auto{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
+.auto-s{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+
+.tick-list{list-style:none;}
+.tick-list li{font-family:'Barlow',sans-serif;font-size:0.98rem;color:var(--b2);padding:9px 0 9px 20px;position:relative;border-top:1px solid var(--border);}
+.tick-list li:first-child{border-top:none;}
+.tick-list li::before{content:"";position:absolute;left:0;top:17px;width:8px;height:1px;background:var(--copper);}
+
+.pills{display:flex;flex-wrap:wrap;gap:9px;}
+.pill{font-family:'Barlow Condensed',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:0.12em;font-size:clamp(0.66rem,1.2vw,0.8rem);color:var(--b1);border:1px solid var(--border-mid);background:var(--card);padding:8px 15px;transition:border-color .35s,color .35s;}
+.pill:hover{border-color:var(--copper-dark);color:var(--white);}
+.pill.hot{border-color:var(--copper-dark);color:var(--copper-light);}
+
+.subhead{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.2em;font-size:0.8rem;color:var(--copper);margin-bottom:14px;}
+.note{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.18em;font-size:0.66rem;color:var(--muted);margin-top:14px;}
+.cite{font-family:'Barlow',sans-serif;font-style:italic;font-size:0.82rem;color:var(--muted);}
+.small{font-size:0.94rem;color:var(--b3);}
+.mt-s{margin-top:14px;}.mt-m{margin-top:24px;}.mt-l{margin-top:34px;}
+
+/* compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.7vw,20px);}
+.col-head{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.22em;font-size:0.76rem;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.col-head .dot{width:8px;height:8px;border-radius:50%;flex:none;}
+.col.cold{border-top:2px solid var(--muted);}
+.col.warm{border-top:2px solid var(--copper);}
+.col.cold .col-head{color:var(--muted);}
+.col.warm .col-head{color:var(--copper);}
+.col.cold .dot{background:var(--muted);}
+.col.warm .dot{background:var(--copper);}
+
+/* chain / flow */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(8px,1.4vw,16px);}
+.chain.center{justify-content:center;}
+.chain .item{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.1rem,2.6vw,1.9rem);color:var(--white);text-transform:uppercase;line-height:0.9;}
+.chain .item.final{color:var(--copper);}
+.chain .arrow{color:var(--copper-dark);font-size:clamp(1rem,2vw,1.5rem);}
+
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
+.fstep{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.1em;font-size:0.86rem;color:var(--b1);background:var(--card);border:1px solid var(--border);padding:11px 16px;transition:transform .35s,border-color .35s;}
+.fstep:hover{transform:translateX(3px);border-color:var(--copper-dark);}
+.fstep.end{border-color:var(--copper-dark);color:var(--copper-light);}
+.flow .farrow{color:var(--copper-dark);font-size:1.1rem;}
+
+/* vertical bridge */
+.bridge{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+.bridge .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+.barrow{color:var(--copper-dark);font-size:1.4rem;line-height:1;}
+.bnode{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.14em;font-size:0.8rem;color:var(--b1);border:1px solid var(--border-mid);padding:9px 16px;background:var(--card);}
+.bnode.hub{border-color:var(--copper);color:var(--copper-light);font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.04em;padding:12px 34px;}
+
+/* pipeline */
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;}
+.pnode{flex:1;min-width:130px;background:var(--card);border:1px solid var(--border);border-left:2px solid var(--copper-dark);padding:14px 15px;display:flex;flex-direction:column;justify-content:center;transition:border-color .4s,transform .4s;}
+.pnode:hover{border-left-color:var(--copper);transform:translateY(-2px);}
+.pnode .pn{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;letter-spacing:0.2em;color:var(--copper);margin-bottom:5px;}
+.pnode .pt{font-family:'Bebas Neue',sans-serif;font-size:clamp(1rem,1.6vw,1.2rem);color:var(--white);text-transform:uppercase;line-height:1;}
+.pnode.win{border-left-color:var(--copper);background:linear-gradient(120deg,rgba(187,114,90,0.12),transparent 70%);}
+
+/* big number */
+.bignum{font-family:'Bebas Neue',sans-serif;color:var(--copper);font-size:clamp(2.4rem,5vw,3.6rem);line-height:.85;}
+
+/* evidence */
+.evi{background:var(--card);border:1px solid var(--border);border-top:2px solid var(--copper);padding:clamp(22px,2.6vw,32px);}
+.evi .en{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.22em;font-size:0.64rem;color:var(--copper);margin-bottom:12px;}
+.evi h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.15rem,2vw,1.5rem);color:var(--white);text-transform:uppercase;margin-bottom:10px;line-height:1;}
+.evi p{font-size:0.92rem;color:var(--b3);margin-bottom:8px;}
+
+/* days */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);}
+.day{background:var(--card);padding:clamp(16px,2vw,22px);transition:background .35s;}
+.day:hover{background:#151110;}
+.day .dn{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.2em;font-size:0.64rem;color:var(--copper);margin-bottom:10px;}
+.day p{font-size:0.9rem;color:var(--b2);}
+
+/* ---------- HERO ---------- */
+header.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav-h) + 40px) 0 clamp(50px,8vw,90px);position:relative;overflow:hidden;}
+header.hero::after{content:"";position:absolute;bottom:0;left:0;right:0;height:55%;background:radial-gradient(ellipse at 28% 100%,rgba(187,114,90,0.15),transparent 70%);pointer-events:none;}
+.hero-inner{position:relative;z-index:2;}
+.hero-eye{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.36em;color:var(--copper);font-size:clamp(0.72rem,1.6vw,0.95rem);margin-bottom:clamp(20px,3vw,30px);}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,10vw,7.4rem);text-transform:uppercase;color:var(--white);line-height:0.85;}
+.hero-title .row2{color:var(--copper);display:block;}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:var(--copper-light);font-size:clamp(1.2rem,2.8vw,1.9rem);margin-top:clamp(18px,2.6vw,28px);max-width:44ch;line-height:1.35;}
+.hero-support{font-family:'Barlow',sans-serif;font-weight:300;color:var(--b1);font-size:clamp(1rem,1.7vw,1.15rem);margin-top:20px;max-width:52ch;}
+.btn{display:inline-flex;align-items:center;gap:14px;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.22em;font-size:0.92rem;color:var(--white);background:transparent;border:1px solid var(--copper-dark);padding:15px 32px;cursor:pointer;transition:all .4s ease;margin-top:clamp(28px,4vw,42px);}
+.btn:hover{background:var(--copper);border-color:var(--copper);color:var(--black);}
+.btn .k{color:var(--copper-light);font-size:0.8rem;transition:color .4s;}
+.btn:hover .k{color:var(--black);}
+.btn.solid{background:var(--copper);border-color:var(--copper);color:var(--black);}
+.btn.solid:hover{background:var(--copper-light);border-color:var(--copper-light);}
+
+/* prompt box */
+.prompt{border:1px dashed var(--copper-dark);background:rgba(187,114,90,0.04);padding:clamp(20px,3vw,30px);display:flex;gap:18px;align-items:flex-start;}
+.prompt .q-ic{flex:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--copper-dark);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,rgba(187,114,90,0.16),rgba(8,8,8,0.4));}
+.prompt .q-ic svg{width:20px;height:20px;stroke:var(--copper);fill:none;stroke-width:1.6;}
+.prompt .plabel{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.22em;font-size:0.66rem;color:var(--copper);margin-bottom:7px;}
+.prompt .ptext{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--white);font-size:clamp(1.1rem,2.2vw,1.4rem);line-height:1.35;}
+
+/* ---------- FLYWHEEL ---------- */
+.fly-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,52px);align-items:center;}
+.fly-wrap{display:flex;align-items:center;justify-content:center;}
+svg.flywheel{width:min(88vw,540px);height:auto;display:block;overflow:visible;}
+.fw-guide{transform-origin:300px 300px;animation:spin 60s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.fw-node{cursor:pointer;}
+.fw-hit{fill:transparent;}
+.fw-dot{fill:#111111;stroke:var(--copper-dark);stroke-width:1.4;transition:fill .35s,stroke .35s,transform .35s;transform-origin:center;}
+.fw-node:hover .fw-dot,.fw-node:focus-visible .fw-dot{fill:#181210;stroke:var(--copper);}
+.fw-node.sel .fw-dot{fill:#1c130f;stroke:var(--copper);stroke-width:2;}
+.fw-node.crm .fw-dot{stroke:var(--copper);stroke-width:1.8;}
+.fw-num{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.14em;fill:var(--copper);text-transform:uppercase;}
+.fw-lbl{font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:13px;letter-spacing:0.03em;fill:var(--white);text-transform:uppercase;}
+.fw-big{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:0.03em;fill:var(--white);text-transform:uppercase;}
+.fw-small{font-family:'Barlow Condensed',sans-serif;font-weight:400;font-size:10.5px;letter-spacing:0.08em;fill:var(--copper-light);text-transform:uppercase;}
+.fw-node:hover .fw-big,.fw-node:focus-visible .fw-big,.fw-node.sel .fw-big{fill:var(--copper-light);}
+.fw-node:focus{outline:none;}
+.fw-hub-a{font-family:'Bebas Neue',sans-serif;font-size:20px;fill:var(--white);letter-spacing:0.02em;}
+.fw-hub-b{font-family:'Barlow Condensed',sans-serif;font-size:9px;fill:var(--copper);letter-spacing:0.2em;text-transform:uppercase;}
+.fw-arrow{opacity:0.8;}
+
+.fw-detail{min-height:200px;}
+.fw-detail .fd-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,5vw,3.4rem);color:var(--copper-dark);line-height:0.8;}
+.fw-detail h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,3.4vw,2.4rem);color:var(--white);text-transform:uppercase;margin:6px 0 12px;}
+.fw-detail p{color:var(--b2);font-size:clamp(0.98rem,1.6vw,1.08rem);max-width:44ch;}
+.fw-detail .fd-hint{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.2em;font-size:0.66rem;color:var(--muted);margin-top:18px;}
+.fw-detail.pulse{animation:fdpulse .5s ease;}
+@keyframes fdpulse{0%{opacity:.3;transform:translateY(6px);}100%{opacity:1;transform:none;}}
+
+/* ---------- ACCORDION ---------- */
+.acc-item{border:1px solid var(--border);background:var(--card);margin-bottom:10px;transition:border-color .35s;}
+.acc-item:hover{border-color:var(--border-mid);}
+.acc-item.open{border-color:var(--copper-dark);}
+.acc-head{width:100%;text-align:left;background:none;border:none;cursor:pointer;color:var(--white);padding:clamp(16px,2.4vw,22px) clamp(18px,2.6vw,26px);display:flex;align-items:center;gap:16px;font-family:inherit;}
+.acc-head .acc-n{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--copper-dark);flex:none;min-width:38px;}
+.acc-head .acc-t{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.15rem,2.2vw,1.5rem);text-transform:uppercase;letter-spacing:.02em;flex:1;}
+.acc-head .acc-ic{flex:none;color:var(--copper);transition:transform .4s;font-size:1.4rem;line-height:1;}
+.acc-item.open .acc-head .acc-ic{transform:rotate(45deg);}
+.acc-item.open .acc-head .acc-n{color:var(--copper);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.7,.2,1);}
+.acc-body-inner{padding:0 clamp(18px,2.6vw,26px) clamp(20px,2.6vw,26px) clamp(72px,8vw,80px);}
+.acc-body-inner p{color:var(--b2);font-size:0.98rem;}
+
+/* ---------- SELF-ASSESSMENT ---------- */
+.assess{border:1px solid var(--border);background:var(--card);}
+.assess-item{display:flex;align-items:center;gap:16px;padding:clamp(14px,2vw,18px) clamp(16px,2.6vw,26px);border-top:1px solid var(--border);cursor:pointer;transition:background .3s;}
+.assess-item:first-child{border-top:none;}
+.assess-item:hover{background:#151110;}
+.assess-check{flex:none;width:26px;height:26px;border:1px solid var(--border-mid);display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.assess-check svg{width:15px;height:15px;stroke:var(--black);fill:none;stroke-width:2.4;opacity:0;transition:opacity .2s;}
+.assess-item.checked .assess-check{background:var(--copper);border-color:var(--copper);}
+.assess-item.checked .assess-check svg{opacity:1;}
+.assess-q{font-family:'Barlow',sans-serif;font-size:clamp(0.98rem,1.7vw,1.1rem);color:var(--b1);transition:color .3s;}
+.assess-item.checked .assess-q{color:var(--white);}
+.assess-result{margin-top:22px;padding:clamp(22px,3.4vw,38px);border:1px solid var(--copper-dark);background:linear-gradient(120deg,rgba(187,114,90,0.10),transparent 60%);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(18px,3vw,36px);}
+.assess-score{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,5rem);color:var(--copper);line-height:0.8;}
+.assess-score small{font-size:0.36em;color:var(--muted);letter-spacing:0.1em;}
+.assess-verdict{flex:1;min-width:240px;}
+.assess-verdict .av-t{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.3rem,2.6vw,1.8rem);color:var(--white);text-transform:uppercase;margin-bottom:6px;}
+.assess-verdict p{color:var(--b2);font-size:0.98rem;}
+
+/* reality-check question cards */
+.q-card h3{min-height:2.4em;}
+.q-opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.q-opt{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.12em;font-size:0.82rem;color:var(--b1);background:var(--black);border:1px solid var(--border-mid);padding:9px 16px;cursor:pointer;transition:all .3s;flex:1;min-width:64px;}
+.q-opt:hover{border-color:var(--copper-dark);color:var(--white);}
+.q-opt.sel{background:var(--copper);border-color:var(--copper);color:var(--black);}
+/* icon chip */
+.icon-chip{width:48px;height:48px;border-radius:12px;background:radial-gradient(circle at 50% 30%,rgba(187,114,90,0.16),rgba(8,8,8,0.4));border:1px solid var(--copper-dark);display:flex;align-items:center;justify-content:center;flex:none;}
+.icon-chip svg{width:24px;height:24px;stroke:var(--copper);fill:none;stroke-width:1.6;}
+
+/* action checklist final */
+.action-list{counter-reset:act;}
+.action-row{display:flex;align-items:center;gap:18px;padding:clamp(16px,2.2vw,22px) 0;border-top:1px solid var(--border);}
+.action-row:first-child{border-top:none;}
+.action-row::before{counter-increment:act;content:counter(act,decimal-leading-zero);font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--copper-dark);flex:none;min-width:46px;}
+.action-row .at{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.08em;font-size:clamp(1rem,1.8vw,1.2rem);color:var(--white);}
+
+/* asset ladder (final) */
+.asset-ladder{border-left:2px solid var(--copper);padding:clamp(20px,3vw,32px) clamp(20px,3.4vw,44px);background:linear-gradient(100deg,rgba(187,114,90,0.06),transparent 60%);}
+.al-list{display:flex;flex-wrap:wrap;gap:8px 22px;}
+.al-list span{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.2rem,2.6vw,1.9rem);color:var(--white);text-transform:uppercase;letter-spacing:0.02em;line-height:1;}
+.al-becomes{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--copper-light);font-size:clamp(1.3rem,3vw,2rem);margin-top:16px;}
+/* footer */
+footer{padding:clamp(50px,7vw,80px) 0 clamp(40px,5vw,60px);text-align:center;position:relative;border-top:1px solid var(--border);}
+.footer-mark{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,6vw,3.6rem);color:var(--white);text-transform:uppercase;letter-spacing:0.04em;}
+.footer-tag{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--copper-light);font-size:clamp(1.05rem,2.6vw,1.4rem);margin-top:10px;}
+.footer-meta{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.3em;font-size:0.64rem;color:var(--muted);margin-top:24px;}
+
+/* back to top */
+.totop{position:fixed;right:20px;bottom:20px;z-index:800;width:46px;height:46px;border:1px solid var(--border-mid);background:rgba(17,17,17,0.85);backdrop-filter:blur(6px);color:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transition:all .4s;}
+.totop.show{opacity:1;visibility:visible;}
+.totop:hover{border-color:var(--copper);color:var(--copper-light);}
+.totop svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1000px){
+  .fly-layout{grid-template-columns:1fr;gap:30px;}
+  .fw-detail{order:2;min-height:0;}
+}
+@media(max-width:900px){
+  .g4{grid-template-columns:repeat(2,1fr);}
+  .g3{grid-template-columns:repeat(2,1fr);}
+  .compare{grid-template-columns:1fr;}
+  .nav-links{position:fixed;top:calc(var(--nav-h) + 3px);left:0;right:0;flex-direction:column;background:rgba(8,8,8,0.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:10px 16px;gap:2px;max-height:0;overflow:hidden;transition:max-height .4s ease;align-items:stretch;}
+  .nav-links.open{max-height:80vh;overflow-y:auto;}
+  .nav-links a{padding:11px 8px;font-size:0.78rem;}
+  .nav-toggle{display:flex;}
+}
+@media(max-width:620px){
+  .g4,.g3,.g2{grid-template-columns:1fr;}
+  .chain .arrow{transform:rotate(90deg);}
+  .flow .farrow{transform:rotate(90deg);}
+  .fw-lbl{font-size:14px;}.fw-num{font-size:12px;}.fw-big{font-size:20px;}.fw-small{font-size:11.5px;}
+  .lockup-name small{display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+  .lockup-mark span,.fw-guide{animation:none!important;}
+  html{scroll-behavior:auto;}
+}
+
+/* ---------- PRINT ---------- */
+@media print{
+  body{background:#fff;color:#000;}
+  .grain,.topnav,.progress-track,.totop,.btn,.fw-detail .fd-hint,.nav-toggle{display:none!important;}
+  section.block{padding:24px 0;break-inside:avoid;}
+  header.hero{min-height:auto;padding:20px 0;}
+  .card,.evi,.pnode,.day,.col,.panel,.statement,.acc-item,.assess,.fly-layout{break-inside:avoid;}
+  .acc-body{max-height:none!important;}
+  .reveal{opacity:1!important;transform:none!important;}
+  .hero-title,h2.section-title,.card h3,.evi h3,.footer-mark,.fw-detail h3,.pnode .pt{color:#111!important;}
+  .hero-title .row2,h2.section-title .cop{color:#8A4F3B!important;}
+  p,.lead,.card p{color:#333!important;}
+  .fw-lbl,.fw-big,.fw-hub-a{fill:#111!important;}.fw-small,.fw-hub-b{fill:#8A4F3B!important;}
+  .divider{opacity:1;}
+}
+</style>
+</head>
+<body>
+<svg class="grain"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- ============ STICKY NAV ============ -->
+<nav class="topnav" id="topnav">
+  <a href="#top" class="lockup" aria-label="Self Made Training Facility — top">
+    <span class="lockup-mark"><span></span><span></span><span></span><span></span></span>
+    <span class="lockup-name">Self Made<small>Trainer Workshop</small></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#problem">Problem</a>
+    <a href="#owned">Owned vs Rented</a>
+    <a href="#what-business">Your Business</a>
+    <a href="#flywheel">Flywheel</a>
+    <a href="#capture">Capture</a>
+    <a href="#ten-leads">10 Leads</a>
+    <a href="#crm">CRM</a>
+    <a href="#nurture">Nurture</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#system">The System</a>
+    <a href="#track">Track</a>
+    <a href="#assess">Self-Check</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="hero-eye reveal">Self Made Trainer Business Class</div>
+    <h1 class="hero-title reveal">Build a Business,<span class="row2">Not Just a Following</span></h1>
+    <p class="hero-sub reveal">How trainers turn attention into leads, relationships, clients, and long-term growth.</p>
+    <p class="hero-support reveal">Your content may create interest. Your system determines what happens next.</p>
+    <button class="btn solid reveal" onclick="document.getElementById('problem').scrollIntoView()">Start the Workshop <span class="k">↓</span></button>
+  </div>
+</header>
+
+<!-- ============ 2. THE CORE PROBLEM ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="problem">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">01</span> The Core Problem</div>
+    <h2 class="section-title reveal">Most Trainers Don't Have an Attention Problem.<br><span class="cop">They Have a System Problem.</span></h2>
+    <p class="lead reveal">Most trainers already create interest. What's missing is a way to hold onto it. Here's the loop almost everyone runs:</p>
+    <div class="flow mt-l reveal">
+      <span class="fstep">Post content</span><span class="farrow">→</span>
+      <span class="fstep">Get engagement</span><span class="farrow">→</span>
+      <span class="fstep">Receive a few DMs</span><span class="farrow">→</span>
+      <span class="fstep">Reply manually</span><span class="farrow">→</span>
+      <span class="fstep">Lose track of conversations</span><span class="farrow">→</span>
+      <span class="fstep end">Post again for more leads</span>
+    </div>
+    <div class="statement reveal"><p>Posting more will <span class="accent">not</span> fix a broken follow-up system.</p></div>
+    <div class="prompt reveal mt-l">
+      <span class="q-ic"><svg viewBox="0 0 24 24"><path d="M9.5 9a2.5 2.5 0 1 1 3 2.45c-.9.2-1.5 1-1.5 1.95v.6"/><circle cx="12" cy="17.5" r="0.6" fill="currentColor" stroke="none"/></svg></span>
+      <div>
+        <div class="plabel">Discussion Prompt</div>
+        <div class="ptext">Where do your current leads live right now?</div>
+        <div class="pills mt-s">
+          <span class="pill">Instagram DMs</span><span class="pill">Text messages</span>
+          <span class="pill">Notes app</span><span class="pill">Email inbox</span>
+          <span class="pill">Memory</span><span class="pill">No organized system</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. OWNED VS RENTED ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="owned">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">02</span> Rented Attention vs. Owned Relationships</div>
+    <h2 class="section-title reveal">You Don't Own<br><span class="cop">Your Followers</span></h2>
+    <p class="lead reveal">Platforms can change the rules overnight. The relationships you can actually keep look very different from the numbers on a profile.</p>
+    <div class="compare mt-l reveal">
+      <div class="col cold card">
+        <div class="col-head"><span class="dot"></span> Rented Attention</div>
+        <ul class="tick-list">
+          <li>Followers</li><li>Views</li><li>Likes</li>
+          <li>Social reach</li><li>Platform algorithms</li>
+          <li>DMs controlled by the platform</li>
+        </ul>
+      </div>
+      <div class="col warm card accent-card">
+        <div class="col-head"><span class="dot"></span> Owned Relationships</div>
+        <ul class="tick-list">
+          <li>Names</li><li>Phone numbers</li><li>Email addresses</li>
+          <li>Goals</li><li>Lead history</li>
+          <li>Appointment history</li><li>Follow-up permissions</li>
+        </ul>
+      </div>
+    </div>
+    <div class="statement reveal"><p>Followers are <span class="accent">rented</span> attention. Contact information is an <span class="accent">owned</span> business asset.</p></div>
+  </div>
+</section>
+
+<!-- ============ 3.5 WHAT BUSINESS ARE YOU BUILDING? ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="what-business">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">03</span> A Quick Reality Check</div>
+    <h2 class="section-title reveal">What Business Are You<br><span class="cop">Actually Building?</span></h2>
+    <p class="lead reveal">Before we look at the system, sit with three numbers. Tap the answer closest to your reality.</p>
+    <div class="grid g3 mt-l reveal" id="realityCards">
+      <div class="card accent-card q-card">
+        <div class="micro">Question 01</div>
+        <h3>How many clients do you actually need?</h3>
+        <div class="q-opts">
+          <button class="q-opt" type="button">15</button>
+          <button class="q-opt" type="button">20</button>
+          <button class="q-opt" type="button">30</button>
+        </div>
+      </div>
+      <div class="card accent-card q-card">
+        <div class="micro">Question 02</div>
+        <h3>How many people become interested every month?</h3>
+        <div class="q-opts">
+          <button class="q-opt" type="button">10</button>
+          <button class="q-opt" type="button">25</button>
+          <button class="q-opt" type="button">50</button>
+        </div>
+      </div>
+      <div class="card accent-card q-card">
+        <div class="micro">Question 03</div>
+        <h3>How many of those could you still contact six months from now?</h3>
+        <div class="q-opts">
+          <button class="q-opt" type="button">Most</button>
+          <button class="q-opt" type="button">Some</button>
+          <button class="q-opt" type="button">Almost none</button>
+        </div>
+      </div>
+    </div>
+    <div class="statement reveal"><p>You don't need <span class="accent">100,000 followers</span> to build a great business.</p></div>
+    <p class="lead reveal mt-s">You need a repeatable system that turns attention into relationships. Everything else is noise.</p>
+  </div>
+</section>
+
+<!-- ============ 4. FLYWHEEL ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="flywheel">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">04</span> The Trainer Marketing Flywheel</div>
+    <h2 class="section-title reveal">Stranger to<br><span class="cop">Advocate</span></h2>
+    <p class="lead reveal">This is that repeatable system — one wheel that turns a stranger into a client, and a client into your next strangers reached. <strong>Attract → Engage → Capture → Organize → Build Trust → Convert → Deliver → Multiply</strong>, then around again. Tap any stage to see what it means for a trainer.</p>
+    <div class="fly-layout mt-l">
+      <div class="fly-wrap reveal">
+        <svg class="flywheel" viewBox="0 0 600 600" role="img" aria-label="Trainer marketing flywheel: Attract, Engage, Capture, Organize, Build Trust, Convert, Deliver, Multiply">
+<defs>
+<radialGradient id="hubg" cx="50%" cy="42%" r="65%">
+<stop offset="0%" stop-color="#1a120e"/>
+<stop offset="100%" stop-color="#0c0a09"/>
+</radialGradient>
+<linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#8A4F3B"/>
+<stop offset="55%" stop-color="#BB725A"/>
+<stop offset="100%" stop-color="#8A4F3B"/>
+</linearGradient>
+</defs>
+<circle class="fw-guide" cx="300" cy="300" r="228" fill="none" stroke="#8A4F3B" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2 9"/>
+<polygon class="fw-arrow" points="393.7,92.0 387.8,84.3 384.1,93.3" fill="#8A4F3B"/>
+<polygon class="fw-arrow" points="513.3,219.2 514.6,209.6 505.6,213.3" fill="#8A4F3B"/>
+<polygon class="fw-arrow" points="508.0,393.7 515.7,387.8 506.7,384.1" fill="#8A4F3B"/>
+<polygon class="fw-arrow" points="380.8,513.3 390.4,514.6 386.7,505.6" fill="#8A4F3B"/>
+<polygon class="fw-arrow" points="206.3,508.0 212.2,515.7 215.9,506.7" fill="#8A4F3B"/>
+<polygon class="fw-arrow" points="86.7,380.8 85.4,390.4 94.4,386.7" fill="#8A4F3B"/>
+<polygon class="fw-arrow" points="92.0,206.3 84.3,212.2 93.3,215.9" fill="#8A4F3B"/>
+<polygon class="fw-arrow" points="219.2,86.7 209.6,85.4 213.3,94.4" fill="#8A4F3B"/>
+<g class="fw-node" data-stage="visibility" tabindex="0" role="button" aria-label="Attract — Visibility">
+<circle class="fw-hit" cx="300.0" cy="72.0" r="58"/>
+<circle class="fw-dot" cx="300.0" cy="72.0" r="52"/>
+<text class="fw-num" x="300.0" y="52.0" text-anchor="middle">01</text>
+<text class="fw-big" x="300.0" y="71.0" text-anchor="middle">ATTRACT</text>
+<text class="fw-small" x="300.0" y="88.0" text-anchor="middle">Visibility</text>
+</g>
+<g class="fw-node" data-stage="interest" tabindex="0" role="button" aria-label="Engage — Interest">
+<circle class="fw-hit" cx="461.2" cy="138.8" r="58"/>
+<circle class="fw-dot" cx="461.2" cy="138.8" r="52"/>
+<text class="fw-num" x="461.2" y="118.8" text-anchor="middle">02</text>
+<text class="fw-big" x="461.2" y="137.8" text-anchor="middle">ENGAGE</text>
+<text class="fw-small" x="461.2" y="154.8" text-anchor="middle">Interest</text>
+</g>
+<g class="fw-node" data-stage="lead-capture" tabindex="0" role="button" aria-label="Capture — Lead Capture">
+<circle class="fw-hit" cx="528.0" cy="300.0" r="58"/>
+<circle class="fw-dot" cx="528.0" cy="300.0" r="52"/>
+<text class="fw-num" x="528.0" y="280.0" text-anchor="middle">03</text>
+<text class="fw-big" x="528.0" y="299.0" text-anchor="middle">CAPTURE</text>
+<text class="fw-small" x="528.0" y="316.0" text-anchor="middle">Lead Capture</text>
+</g>
+<g class="fw-node crm" data-stage="crm" tabindex="0" role="button" aria-label="Organize — CRM">
+<circle class="fw-hit" cx="461.2" cy="461.2" r="58"/>
+<circle class="fw-dot" cx="461.2" cy="461.2" r="52"/>
+<text class="fw-num" x="461.2" y="441.2" text-anchor="middle">04</text>
+<text class="fw-big" x="461.2" y="460.2" text-anchor="middle">ORGANIZE</text>
+<text class="fw-small" x="461.2" y="477.2" text-anchor="middle">CRM</text>
+</g>
+<g class="fw-node" data-stage="nurture" tabindex="0" role="button" aria-label="Build Trust — Nurture">
+<circle class="fw-hit" cx="300.0" cy="528.0" r="58"/>
+<circle class="fw-dot" cx="300.0" cy="528.0" r="52"/>
+<text class="fw-num" x="300.0" y="508.0" text-anchor="middle">05</text>
+<text class="fw-big" x="300.0" y="527.0" text-anchor="middle">BUILD TRUST</text>
+<text class="fw-small" x="300.0" y="544.0" text-anchor="middle">Nurture</text>
+</g>
+<g class="fw-node" data-stage="consultation" tabindex="0" role="button" aria-label="Convert — Consultation">
+<circle class="fw-hit" cx="138.8" cy="461.2" r="58"/>
+<circle class="fw-dot" cx="138.8" cy="461.2" r="52"/>
+<text class="fw-num" x="138.8" y="441.2" text-anchor="middle">06</text>
+<text class="fw-big" x="138.8" y="460.2" text-anchor="middle">CONVERT</text>
+<text class="fw-small" x="138.8" y="477.2" text-anchor="middle">Consultation</text>
+</g>
+<g class="fw-node" data-stage="client-experience" tabindex="0" role="button" aria-label="Deliver — Client Experience">
+<circle class="fw-hit" cx="72.0" cy="300.0" r="58"/>
+<circle class="fw-dot" cx="72.0" cy="300.0" r="52"/>
+<text class="fw-num" x="72.0" y="280.0" text-anchor="middle">07</text>
+<text class="fw-big" x="72.0" y="299.0" text-anchor="middle">DELIVER</text>
+<text class="fw-small" x="72.0" y="315.0" text-anchor="middle">Client</text>
+<text class="fw-small" x="72.0" y="327.0" text-anchor="middle">Experience</text>
+</g>
+<g class="fw-node" data-stage="results" tabindex="0" role="button" aria-label="Multiply — Reviews & Referrals">
+<circle class="fw-hit" cx="138.8" cy="138.8" r="58"/>
+<circle class="fw-dot" cx="138.8" cy="138.8" r="52"/>
+<text class="fw-num" x="138.8" y="118.8" text-anchor="middle">08</text>
+<text class="fw-big" x="138.8" y="137.8" text-anchor="middle">MULTIPLY</text>
+<text class="fw-small" x="138.8" y="153.8" text-anchor="middle">Reviews &</text>
+<text class="fw-small" x="138.8" y="165.8" text-anchor="middle">Referrals</text>
+</g>
+<circle class="fw-hub-ring" cx="300" cy="300" r="100" fill="url(#hubg)" stroke="url(#ringg)" stroke-width="1.5"/>
+<circle cx="300" cy="300" r="109" fill="none" stroke="#8A4F3B" stroke-opacity="0.35" stroke-width="1"/>
+<text class="fw-hub-a" x="300" y="280" text-anchor="middle">Your</text>
+<text class="fw-hub-a" x="300" y="302" text-anchor="middle">Business</text>
+<text class="fw-hub-a" x="300" y="324" text-anchor="middle">System</text>
+<text class="fw-hub-b" x="300" y="348" text-anchor="middle">Powered by Your CRM</text>
+</svg>
+      </div>
+      <div class="fw-detail reveal" id="fwDetail" aria-live="polite">
+        <div class="fd-num" id="fdNum">↺</div>
+        <h3 id="fdTitle">One Continuous Journey</h3>
+        <p id="fdText">Every stage is a business outcome, not a task. Attention becomes interest, interest becomes a captured lead, and delivered results multiply into fresh attention. Your CRM sits at the center, holding every relationship so nothing falls out between rotations.</p>
+        <div class="fd-hint" id="fdHint">Tap a stage on the wheel →</div>
+      </div>
+    </div>
+    <div class="statement reveal"><p>Every stage is an <span class="accent">outcome</span>. Your CRM is the <span class="accent">backbone</span> that connects them.</p></div>
+  </div>
+</section>
+
+<!-- ============ 5. HOW ATTENTION BECOMES A LEAD ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="capture">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">05</span> How Attention Becomes a Lead</div>
+    <h2 class="section-title reveal">Give Every Activity<br>a Clear<span class="cop"> Next Step</span></h2>
+    <div class="bridge mt-l reveal">
+      <div class="row">
+        <span class="bnode">Social Media</span><span class="bnode">Referrals</span>
+        <span class="bnode">Events</span><span class="bnode">Gym Traffic</span>
+        <span class="bnode">Community</span><span class="bnode">Partnerships</span>
+      </div>
+      <div class="barrow">↓</div>
+      <span class="bnode" style="letter-spacing:0.12em">Clear Offer or Call to Action</span>
+      <div class="barrow">↓</div>
+      <span class="bnode" style="letter-spacing:0.1em">Form · QR Code · Landing Page · Booking Page</span>
+      <div class="barrow">↓</div>
+      <span class="bnode hub">CRM</span>
+    </div>
+    <div class="grid g2 mt-l reveal">
+      <div>
+        <div class="subhead">The Offer / Call to Action</div>
+        <div class="pills">
+          <span class="pill">Free consultation</span><span class="pill">Fitness assessment</span>
+          <span class="pill">Trial session</span><span class="pill">Transformation guide</span>
+          <span class="pill">Nutrition checklist</span><span class="pill">Workshop registration</span>
+          <span class="pill">Challenge signup</span><span class="pill">Intro session</span>
+        </div>
+      </div>
+      <div>
+        <div class="subhead">Minimum Info to Collect</div>
+        <ul class="tick-list">
+          <li>Name</li><li>Phone number</li><li>Email address</li>
+          <li>Primary goal</li><li>Primary challenge</li><li>Timeline</li>
+        </ul>
+      </div>
+    </div>
+    <div class="statement reveal"><p>The goal isn't only to be <span class="accent">seen</span>. It's to create a relationship you can <span class="accent">continue</span>.</p></div>
+  </div>
+</section>
+
+<!-- ============ 6. TEN LEADS ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="ten-leads">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">06</span> What Happens to Ten Interested Leads?</div>
+    <h2 class="section-title reveal">Same Ten Leads.<br><span class="cop">Two Different Outcomes.</span></h2>
+    <div class="compare mt-l reveal">
+      <div class="col cold card">
+        <div class="col-head"><span class="dot"></span> Without a System</div>
+        <ul class="tick-list">
+          <li>Ten people express interest</li>
+          <li>Three book quickly</li>
+          <li>Two become clients</li>
+          <li>The rest scatter across DMs, texts, notes &amp; memory</li>
+          <li>No consistent follow-up</li>
+          <li>The trainer returns to social media to find more leads</li>
+        </ul>
+      </div>
+      <div class="col warm card accent-card">
+        <div class="col-head"><span class="dot"></span> With a System</div>
+        <ul class="tick-list">
+          <li>All ten enter the CRM</li>
+          <li>Each receives an immediate confirmation</li>
+          <li>High-intent leads receive personal outreach</li>
+          <li>Booked consultations receive reminders</li>
+          <li>Unready leads enter a nurture sequence</li>
+          <li>Old leads stay available for reactivation</li>
+          <li>New clients eventually produce reviews &amp; referrals</li>
+        </ul>
+      </div>
+    </div>
+    <div class="statement reveal"><p>The goal isn't just to generate more leads. It's to stop <span class="accent">losing</span> the interest you already created.</p></div>
+    <p class="note reveal">An illustrative example — not an industry benchmark.</p>
+  </div>
+</section>
+
+<!-- ============ 7. CRM IS THE MEMORY ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="crm">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">07</span> The CRM Is the Memory of the Business</div>
+    <h2 class="section-title reveal">Nothing Gets<br><span class="cop">Forgotten</span></h2>
+    <p class="lead reveal">A CRM is simply the one place your whole business remembers from. It does the work your memory and your notes app can't.</p>
+    <div class="grid g4 auto-s mt-l reveal">
+      <div class="card"><p><strong>Store</strong> every lead</p></div>
+      <div class="card"><p><strong>Track</strong> where leads came from</p></div>
+      <div class="card"><p><strong>Organize</strong> conversations</p></div>
+      <div class="card"><p><strong>Schedule</strong> follow-ups</p></div>
+      <div class="card"><p><strong>Automate</strong> confirmations</p></div>
+      <div class="card"><p><strong>Track</strong> consultations</p></div>
+      <div class="card"><p><strong>Segment</strong> contacts</p></div>
+      <div class="card"><p><strong>Re-engage</strong> old leads</p></div>
+      <div class="card"><p><strong>Request</strong> reviews</p></div>
+      <div class="card"><p><strong>Track</strong> conversion</p></div>
+      <div class="card"><p><strong>Measure</strong> what's working</p></div>
+    </div>
+    <div class="subhead mt-l reveal">The Pipeline — Every Lead Has a Status</div>
+    <div class="pipe reveal">
+      <div class="pnode"><span class="pn">01</span><span class="pt">New Lead</span></div>
+      <div class="pnode"><span class="pn">02</span><span class="pt">Contacted</span></div>
+      <div class="pnode"><span class="pn">03</span><span class="pt">Conversation Started</span></div>
+      <div class="pnode"><span class="pn">04</span><span class="pt">Consultation Booked</span></div>
+      <div class="pnode"><span class="pn">05</span><span class="pt">Consultation Completed</span></div>
+      <div class="pnode win"><span class="pn">06</span><span class="pt">Client Won</span></div>
+    </div>
+    <div class="grid g3 mt-m reveal">
+      <div class="card"><div class="micro">Branch</div><p><strong>Not Ready Yet</strong> → Long-Term Nurture</p></div>
+      <div class="card"><div class="micro">Branch</div><p><strong>No Response</strong> → Follow-Up Sequence</p></div>
+      <div class="card"><div class="micro">Branch</div><p><strong>Old Lead</strong> → Reactivation Campaign</p></div>
+    </div>
+    <div class="statement reveal"><p>A CRM does not <span class="accent">replace</span> relationships. It makes sure relationships are not <span class="accent">forgotten</span>.</p></div>
+  </div>
+</section>
+
+<!-- ============ 8. WITHOUT VS WITH CRM ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="without-with">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">08</span> Without a CRM vs. With a CRM</div>
+    <h2 class="section-title reveal">Scattered Notes<br>or a<span class="cop"> Real Pipeline</span></h2>
+    <div class="compare mt-l reveal">
+      <div class="col cold card">
+        <div class="col-head"><span class="dot"></span> Without a CRM</div>
+        <ul class="tick-list">
+          <li>Leads stay inside DMs</li>
+          <li>Notes are scattered</li>
+          <li>Follow-up depends on memory</li>
+          <li>Old leads disappear</li>
+          <li>No clear pipeline</li>
+          <li>No reliable reporting</li>
+          <li>No nurture system</li>
+          <li>Marketing can't be measured</li>
+        </ul>
+      </div>
+      <div class="col warm card accent-card">
+        <div class="col-head"><span class="dot"></span> With a CRM</div>
+        <ul class="tick-list">
+          <li>Every lead enters one place</li>
+          <li>Every lead has a status</li>
+          <li>Follow-ups are scheduled</li>
+          <li>Appointments are tracked</li>
+          <li>Automations support communication</li>
+          <li>Old leads can be reactivated</li>
+          <li>Results can be measured</li>
+          <li>The business becomes more predictable</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. NURTURE ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="nurture">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">09</span> Nurture — What Happens After "I'm Interested"?</div>
+    <h2 class="section-title reveal">Not Ready<br>Doesn't Mean<span class="cop"> Lost</span></h2>
+    <p class="lead reveal">Most people who don't buy right away aren't saying no. They're saying not yet — for very ordinary reasons.</p>
+    <div class="pills mt-l reveal">
+      <span class="pill">Timing</span><span class="pill">Budget</span>
+      <span class="pill">Uncertainty</span><span class="pill">Lack of trust</span>
+      <span class="pill">Need for more proof</span><span class="pill">Need for more education</span>
+      <span class="pill">Schedule conflicts</span><span class="pill">Life circumstances</span>
+      <span class="pill">They simply forgot</span>
+    </div>
+    <div class="subhead mt-l reveal">What Nurture Looks Like</div>
+    <div class="pills reveal">
+      <span class="pill hot">Educational messages</span><span class="pill hot">Client stories</span>
+      <span class="pill hot">Transformation proof</span><span class="pill hot">Personal check-ins</span>
+      <span class="pill hot">Workout advice</span><span class="pill hot">Nutrition guidance</span>
+      <span class="pill hot">Event invitations</span><span class="pill hot">Relevant offers</span>
+      <span class="pill hot">Testimonials</span><span class="pill hot">Re-engagement messages</span>
+      <span class="pill hot">New availability</span><span class="pill hot">Seasonal campaigns</span>
+    </div>
+    <div class="statement reveal"><p>The goal is to become the trainer they <span class="accent">think of</span> when they're ready.</p></div>
+  </div>
+</section>
+
+<!-- ============ 10. AUTOMATION + PERSONAL ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="automation">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">10</span> Automation + Personal Follow-Up</div>
+    <h2 class="section-title reveal">Automate the Process.<br><span class="cop">Personalize the Relationship.</span></h2>
+    <div class="compare mt-l reveal">
+      <div class="col warm card accent-card">
+        <div class="col-head"><span class="dot"></span> Automation Should Handle</div>
+        <ul class="tick-list">
+          <li>Form confirmations</li><li>Appointment reminders</li>
+          <li>Basic nurture</li><li>Missed-call responses</li>
+          <li>Check-in messages</li><li>Review requests</li>
+          <li>Long-term follow-up reminders</li><li>Reactivation campaigns</li>
+        </ul>
+      </div>
+      <div class="col warm card accent-card">
+        <div class="col-head"><span class="dot"></span> The Trainer Should Handle</div>
+        <ul class="tick-list">
+          <li>Personal conversations</li><li>Voice notes</li>
+          <li>Consultations</li><li>Objection handling</li>
+          <li>Relationship building</li><li>Meaningful check-ins</li>
+          <li>High-value follow-up</li><li>Client care</li>
+        </ul>
+      </div>
+    </div>
+    <div class="statement reveal"><p>Automate the <span class="accent">process</span>. Personalize the <span class="accent">relationship</span>.</p></div>
+  </div>
+</section>
+
+<!-- ============ 11. EVIDENCE ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="evidence">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">11</span> Systems Protect the Opportunity</div>
+    <h2 class="section-title reveal">A Little Evidence,<br>Used<span class="cop"> Honestly</span></h2>
+    <div class="grid g2 mt-l reveal">
+      <div class="evi">
+        <div class="en">Reminders Improve Attendance</div>
+        <h3>34% Fewer No-Shows</h3>
+        <p>A systematic review of 29 studies found that appointment reminders produced a weighted relative reduction in non-attendance equal to roughly <strong>34%</strong> of the baseline no-show rate.</p>
+        <p><strong>For trainers:</strong> consultations, assessments, intro sessions and trial appointments shouldn't depend on the prospect remembering unaided.</p>
+        <p class="cite">Hasvold &amp; Wootton, Journal of Telemedicine and Telecare, 2011.</p>
+        <p class="note">Healthcare research, used as a reasonable comparison for scheduled trainer consultations.</p>
+      </div>
+      <div class="evi">
+        <div class="en">Personal Follow-Up Strengthens Automation</div>
+        <h3>Manual Beats Automated</h3>
+        <p>The same review found that <strong>manual</strong> reminders produced a larger reduction in non-attendance than automated reminders.</p>
+        <p><strong>For trainers:</strong> automation creates consistency, but high-value prospects should still receive personal texts, calls, or voice notes.</p>
+        <p class="serif" style="font-size:1.15rem;margin-top:10px">Automation supports the relationship. It should not replace it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. CLIENT RESULTS FEED FLYWHEEL ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="results-feed">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">12</span> Client Results Feed the Flywheel</div>
+    <h2 class="section-title reveal">Your Clients Become<br>the<span class="cop"> Fuel</span></h2>
+    <p class="lead reveal">A great client experience doesn't just retain — it manufactures the raw material for your next rotation of visibility.</p>
+    <div class="pills mt-l reveal">
+      <span class="pill hot">Results</span><span class="pill hot">Reviews</span>
+      <span class="pill hot">Testimonials</span><span class="pill hot">Referrals</span>
+      <span class="pill hot">Transformation stories</span><span class="pill hot">New content</span>
+      <span class="pill hot">Stronger proof</span><span class="pill hot">Higher retention</span>
+      <span class="pill hot">More visibility</span>
+    </div>
+    <div class="chain center mt-l reveal">
+      <span class="item">Client Results</span><span class="arrow">→</span>
+      <span class="item">Proof &amp; Referrals</span><span class="arrow">→</span>
+      <span class="item final">Visibility</span>
+    </div>
+    <div class="subhead mt-l reveal">Build Systems to Collect Proof — On Purpose</div>
+    <div class="grid g4 auto reveal">
+      <div class="card accent-card"><h3>Review Requests</h3></div>
+      <div class="card accent-card"><h3>Testimonial Capture</h3></div>
+      <div class="card accent-card"><h3>Referral Asks</h3></div>
+      <div class="card accent-card"><h3>Progress Documentation</h3></div>
+      <div class="card accent-card"><h3>Before &amp; After Stories</h3></div>
+      <div class="card accent-card"><h3>Client Interviews</h3></div>
+      <div class="card accent-card"><h3>Success Milestones</h3></div>
+    </div>
+    <div class="statement reveal"><p>Your clients should become the <span class="accent">fuel</span> for the next rotation of the system.</p></div>
+  </div>
+</section>
+
+<!-- ============ 13. MINIMUM VIABLE SYSTEM ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="system">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">13</span> The Minimum Viable Trainer Marketing System</div>
+    <h2 class="section-title reveal">Start Simple.<br>Build the<span class="cop"> Habit.</span></h2>
+    <p class="lead reveal">You don't need a complicated stack. You need one of each of these, working together.</p>
+    <div class="grid g2 auto mt-l reveal">
+      <div class="card"><div class="micro">01</div><p><strong>One</strong> clear offer</p></div>
+      <div class="card"><div class="micro">02</div><p><strong>One</strong> landing page or form</p></div>
+      <div class="card"><div class="micro">03</div><p><strong>One</strong> QR code</p></div>
+      <div class="card"><div class="micro">04</div><p><strong>One</strong> CRM pipeline</p></div>
+      <div class="card"><div class="micro">05</div><p><strong>One</strong> automated confirmation</p></div>
+      <div class="card"><div class="micro">06</div><p><strong>One</strong> appointment calendar</p></div>
+      <div class="card"><div class="micro">07</div><p><strong>One</strong> short nurture sequence</p></div>
+      <div class="card"><div class="micro">08</div><p><strong>One</strong> weekly follow-up block</p></div>
+      <div class="card"><div class="micro">09</div><p><strong>One</strong> monthly lead reactivation campaign</p></div>
+      <div class="card"><div class="micro">10</div><p><strong>One</strong> review &amp; referral process</p></div>
+    </div>
+    <div class="statement reveal"><p>Start simple. Build the habit. <span class="accent">Improve the system</span> over time.</p></div>
+  </div>
+</section>
+
+<!-- ============ 14. WHAT TO TRACK ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="track">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">14</span> What to Track</div>
+    <h2 class="section-title reveal">The Numbers That<br>Run the<span class="cop"> Business</span></h2>
+    <div class="days mt-l reveal">
+      <div class="day"><div class="dn">Leads</div><p>New leads · Lead source · Response time</p></div>
+      <div class="day"><div class="dn">Consults</div><p>Booked · Attended · No-shows</p></div>
+      <div class="day"><div class="dn">Conversion</div><p>Clients won · Conversion rate</p></div>
+      <div class="day"><div class="dn">Follow-Up</div><p>Follow-ups completed · Old leads reactivated</p></div>
+      <div class="day"><div class="dn">Growth</div><p>Reviews collected · Referrals generated · Retention</p></div>
+    </div>
+    <div class="statement reveal"><p>You cannot <span class="accent">improve</span> what you are not <span class="accent">tracking</span>.</p></div>
+  </div>
+</section>
+
+<!-- ============ 15. SELF-ASSESSMENT ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="assess">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">15</span> Workshop Action Plan</div>
+    <h2 class="section-title reveal">Where's Your System<br><span class="cop">Right Now?</span></h2>
+    <p class="lead reveal">Tap each item that's already true for your business. Nothing is saved or sent — this stays on your device.</p>
+    <div class="assess mt-l reveal" id="assessList">
+      <div class="assess-item" data-check><span class="assess-check"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span class="assess-q">Do you have one clear offer?</span></div>
+      <div class="assess-item" data-check><span class="assess-check"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span class="assess-q">Do you have a form or booking page?</span></div>
+      <div class="assess-item" data-check><span class="assess-check"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span class="assess-q">Do you collect names, phone numbers, and email addresses?</span></div>
+      <div class="assess-item" data-check><span class="assess-check"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span class="assess-q">Do all leads enter one CRM?</span></div>
+      <div class="assess-item" data-check><span class="assess-check"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span class="assess-q">Does every new lead receive an immediate confirmation?</span></div>
+      <div class="assess-item" data-check><span class="assess-check"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span class="assess-q">Do you have a follow-up sequence?</span></div>
+      <div class="assess-item" data-check><span class="assess-check"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span class="assess-q">Do booked consultations receive reminders?</span></div>
+      <div class="assess-item" data-check><span class="assess-check"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span class="assess-q">Do you have a system for old leads?</span></div>
+      <div class="assess-item" data-check><span class="assess-check"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span class="assess-q">Do you request reviews and referrals?</span></div>
+      <div class="assess-item" data-check><span class="assess-check"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span class="assess-q">Do you track where clients came from?</span></div>
+    </div>
+    <div class="assess-result reveal">
+      <div class="assess-score"><span id="scoreNum">0</span><small>/10</small></div>
+      <div class="assess-verdict">
+        <div class="av-t" id="verdictT">Tap the items above</div>
+        <p id="verdictP">Your score updates as you go. Be honest — this is your starting map, not a grade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 16. FINAL ============ -->
+<div class="divider-block"><div class="wrap"><div class="divider"></div></div></div>
+<section class="block" id="final">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="sec-num">16</span> The Takeaway</div>
+    <h2 class="section-title reveal">Don't Just Build an Audience.<br><span class="cop">Build a Database, a Pipeline &amp; a Business.</span></h2>
+    <p class="lead reveal">Attention starts the relationship. The system determines what happens next.</p>
+    <div class="prompt reveal mt-l">
+      <span class="q-ic"><svg viewBox="0 0 24 24"><path d="M9.5 9a2.5 2.5 0 1 1 3 2.45c-.9.2-1.5 1-1.5 1.95v.6"/><circle cx="12" cy="17.5" r="0.6" fill="currentColor" stroke="none"/></svg></span>
+      <div>
+        <div class="plabel">Closing Discussion</div>
+        <div class="ptext">What currently happens after someone says, "I'm interested"?</div>
+      </div>
+    </div>
+    <div class="asset-ladder reveal mt-l">
+      <div class="al-list">
+        <span>Every Reel.</span>
+        <span>Every Conversation.</span>
+        <span>Every Lead.</span>
+        <span>Every Consultation.</span>
+        <span>Every Client.</span>
+        <span>Every Review.</span>
+        <span>Every Referral.</span>
+      </div>
+      <div class="al-becomes">Becomes an asset your business owns.</div>
+    </div>
+    <div class="statement reveal"><p>Attention starts the relationship.<br><span class="accent">Your system determines what happens next.</span></p></div>
+  </div>
+</section>
+
+<!-- ============ NEXT STEP CHECKLIST ============ -->
+<section class="block" id="next-step" style="padding-top:0">
+  <div class="wrap">
+    <p class="lead reveal" style="margin-bottom:clamp(20px,3vw,30px)">So here's where you start. Six moves — one rotation of the wheel.</p>
+    <div class="panel reveal">
+      <div class="subhead">Your Next Six Moves</div>
+      <div class="action-list">
+        <div class="action-row"><span class="at">Choose one offer.</span></div>
+        <div class="action-row"><span class="at">Create one lead capture form.</span></div>
+        <div class="action-row"><span class="at">Connect it to one CRM pipeline.</span></div>
+        <div class="action-row"><span class="at">Write one confirmation message.</span></div>
+        <div class="action-row"><span class="at">Create one short follow-up sequence.</span></div>
+        <div class="action-row"><span class="at">Schedule one weekly follow-up block.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="lockup" style="justify-content:center;display:flex;">
+      <span class="lockup-mark"><span></span><span></span><span></span><span></span></span>
+      <span class="lockup-name">Self Made Training Facility</span>
+    </div>
+    <div class="footer-mark">Build a Business, Not Just a Following</div>
+    <div class="footer-tag">Attention starts the relationship. The system determines what happens next.</div>
+    <div class="footer-meta">Self Made Trainer Business Class · Live Workshop Guide</div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Reveal on scroll ---------- */
+  var reveals=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(en){
+      en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});
+    },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(e){ro.observe(e);});
+  }else{reveals.forEach(function(e){e.classList.add('in');});}
+
+  /* ---------- Reading progress ---------- */
+  var fill=document.getElementById('progressFill');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var p=max>0?(h.scrollTop||document.body.scrollTop)/max:0;
+    fill.style.width=(p*100)+'%';
+    var tt=document.getElementById('toTop');
+    if((h.scrollTop||document.body.scrollTop)>600){tt.classList.add('show');}else{tt.classList.remove('show');}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  /* ---------- Mobile nav toggle ---------- */
+  var toggle=document.getElementById('navToggle');
+  var links=document.getElementById('navLinks');
+  toggle.addEventListener('click',function(){
+    var open=links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  links.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');});
+  });
+
+  /* ---------- Scroll-spy active nav ---------- */
+  var navMap={};
+  links.querySelectorAll('a').forEach(function(a){
+    var id=a.getAttribute('href').slice(1);
+    navMap[id]=a;
+  });
+  var spied=Object.keys(navMap).map(function(id){return document.getElementById(id);}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(en){
+      en.forEach(function(e){
+        if(e.isIntersecting){
+          var a=navMap[e.target.id];
+          if(a){links.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});a.classList.add('active');
+            a.scrollIntoView({block:'nearest',inline:'center'});}
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    spied.forEach(function(s){so.observe(s);});
+  }
+
+  /* ---------- Hide nav on scroll down, show on scroll up ---------- */
+  var lastY=0,nav=document.getElementById('topnav');
+  window.addEventListener('scroll',function(){
+    var y=window.pageYOffset;
+    if(y>lastY&&y>300&&!links.classList.contains('open')){nav.style.transform='translateY(-100%)';}
+    else{nav.style.transform='none';}
+    lastY=y;
+  },{passive:true});
+
+  /* ---------- Flywheel interactivity ---------- */
+  var stageData={
+    'visibility':{n:'01',t:'Attract — Visibility',d:'Content, referrals, gym conversations, events, partnerships, and community involvement create awareness. This is how the right people first learn you exist. Next: turn that awareness into Engagement.'},
+    'interest':{n:'02',t:'Engage — Interest',d:'A prospect starts paying attention — asking questions, visiting a profile, expressing curiosity. Attention has become a signal you can act on. Next: give them a way to raise their hand so you can Capture them.'},
+    'lead-capture':{n:'03',t:'Capture — Lead Capture',d:'The prospect takes a next step through a form, QR code, booking page, event registration, assessment, or free resource. Now you have a name, a number, and a reason to follow up. Next: everything they gave you goes into one place to Organize.'},
+    'crm':{n:'04',t:'Organize — Your CRM',d:'The backbone of the whole system. Your CRM stores every relationship, tracks each lead, and sets the next action — so nothing is lost between the other seven stages. It powers the wheel; it is not the whole wheel.'},
+    'nurture':{n:'05',t:'Build Trust — Nurture',d:'You keep building trust through education, proof, follow-up, reminders, and personal communication — staying present until the prospect is ready. Next: a ready lead moves to Convert.'},
+    'consultation':{n:'06',t:'Convert — Consultation',d:"The prospect's goals and challenges get connected to your offer. The trust built through the whole system becomes a decision. Next: a yes moves into how you Deliver."},
+    'client-experience':{n:'07',t:'Deliver — Client Experience',d:'You deliver results, communication, accountability, and support. A strong experience is where your future marketing is quietly created. Next: great outcomes Multiply.'},
+    'results':{n:'08',t:'Multiply — Reviews, Referrals & Content',d:'Client outcomes create testimonials, referrals, proof, and new content — which generate fresh visibility and send the wheel back to Attract, stronger than last time.'}
+  };
+  var fdNum=document.getElementById('fdNum'),fdTitle=document.getElementById('fdTitle'),
+      fdText=document.getElementById('fdText'),fdHint=document.getElementById('fdHint'),
+      fdBox=document.getElementById('fwDetail');
+  var nodes=document.querySelectorAll('.fw-node');
+  function selectStage(slug){
+    var s=stageData[slug];if(!s)return;
+    nodes.forEach(function(nd){nd.classList.toggle('sel',nd.getAttribute('data-stage')===slug);});
+    fdNum.textContent=s.n;fdTitle.textContent=s.t;fdText.textContent=s.d;
+    fdHint.textContent='Tap another stage to explore →';
+    fdBox.classList.remove('pulse');void fdBox.offsetWidth;fdBox.classList.add('pulse');
+  }
+  nodes.forEach(function(nd){
+    var slug=nd.getAttribute('data-stage');
+    nd.addEventListener('click',function(){selectStage(slug);});
+    nd.addEventListener('keydown',function(ev){
+      if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();selectStage(slug);}
+    });
+  });
+
+  /* ---------- Self-assessment ---------- */
+  var items=document.querySelectorAll('.assess-item');
+  var scoreNum=document.getElementById('scoreNum'),
+      verdictT=document.getElementById('verdictT'),
+      verdictP=document.getElementById('verdictP');
+  function updateScore(){
+    var c=0;items.forEach(function(i){if(i.classList.contains('checked'))c++;});
+    scoreNum.textContent=c;
+    var t,p;
+    if(c===0){t='Tap the items above';p='Your score updates as you go. Be honest — this is your starting map, not a grade.';}
+    else if(c<=3){t='Running on Attention & Memory';p='You are relying primarily on attention and memory. The biggest wins come from capturing leads in one place and following up consistently.';}
+    else if(c<=7){t='Parts of the System Are Built';p='You have parts of the system, but opportunities may still be leaking. Tighten the gaps — capture, confirmation, and follow-up.';}
+    else{t='A Repeatable System';p='You have the foundation of a repeatable marketing system. Now focus on measuring it and improving one rotation at a time.';}
+    verdictT.textContent=t;verdictP.textContent=p;
+  }
+  items.forEach(function(i){
+    i.setAttribute('role','checkbox');i.setAttribute('aria-checked','false');i.setAttribute('tabindex','0');
+    function toggle(){var on=i.classList.toggle('checked');i.setAttribute('aria-checked',on?'true':'false');updateScore();}
+    i.addEventListener('click',toggle);
+    i.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();toggle();}});
+  });
+
+  /* ---------- Reality-check option cards ---------- */
+  document.querySelectorAll('.q-card').forEach(function(card){
+    var opts=card.querySelectorAll('.q-opt');
+    opts.forEach(function(o){
+      o.addEventListener('click',function(){
+        opts.forEach(function(x){x.classList.remove('sel');x.setAttribute('aria-pressed','false');});
+        o.classList.add('sel');o.setAttribute('aria-pressed','true');
+      });
+      o.setAttribute('aria-pressed','false');
+    });
+  });
+
+  /* ---------- Back to top ---------- */
+  document.getElementById('toTop').addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+</body>
+</html>
